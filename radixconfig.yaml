@@ -1,0 +1,26 @@
+apiVersion: radix.equinor.com/v1
+kind: RadixApplication
+metadata:
+  name: oauth-demo
+spec:
+  environments:
+    - name: dev
+      build:
+        from: main
+    - name: prod
+      build:
+        from: v*
+        fromType: tag
+  components:
+    - name: frontend
+      src: /src
+      ports:
+        - name: http
+          port: 8080
+      publicPort: http
+      secrets:
+        - PASSWORD
+      variables:
+        VAR1: value1
+
+      
