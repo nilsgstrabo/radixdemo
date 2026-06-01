@@ -7,6 +7,9 @@ spec:
     - name: dev
       build:
         from: main
+    - name: dev2
+      build:
+        from: main
     - name: qa
       build:
         from: v*
@@ -19,9 +22,17 @@ spec:
         - name: http
           port: 8080
       publicPort: http
+      resources:
+        requests:
+          memory: 100M
+          cpu: 10m
+        limits:
+          memory: 2G
+          cpu: 2000m
       secrets:
         - PASSWORD
       variables:
         VAR1: value1
+
 
       
